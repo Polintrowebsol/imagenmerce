@@ -18,7 +18,7 @@ export const pricingPlans = [
   {
     name: "Standard",
     tagline: "6 Images · Full Ecommerce Set",
-    price: "$12 / SKU",
+    price: "$6 / SKU",
     products: "Minimum 5 SKUs",
     purpose: "Complete Amazon / Shopify / Ecommerce listing",
     images: "6 tailored images per SKU (Save $1). Additional images: $4 each.",
