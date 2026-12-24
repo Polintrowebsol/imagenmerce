@@ -18,7 +18,7 @@ export const pricingPlans = [
   {
     name: "Standard",
     tagline: "6 Images · Full Ecommerce Set",
-    price: "$23 / SKU",
+    price: "$12 / SKU",
     products: "Minimum 5 SKUs",
     purpose: "Complete Amazon / Shopify / Ecommerce listing",
     images: "6 tailored images per SKU (Save $1). Additional images: $4 each.",
@@ -34,7 +34,7 @@ export const pricingPlans = [
   {
     name: "Custom",
     tagline: "Flexible Ecommerce Imaging at Scale",
-    price: "$4 / image",
+    price: "$1 / image",
     products: "Custom Images / SKU volume",
     purpose:
       "For large catalogs, bulk image production, and ongoing ecommerce content needs",
@@ -52,7 +52,7 @@ export const pricingPlans = [
   {
     name: "Fashion & Beauty",
     tagline: "AI models, & AI UGC lifestyle images🔹",
-    price: "$6 / Image",
+    price: "$2 / Image",
     products: "Minimum 5 Images",
     purpose:
       "Create AI model and lifestyle images for fashion brands, online stores, and new collections.",
