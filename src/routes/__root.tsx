@@ -96,6 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Imagenmerce" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { name: "theme-color", content: "#111827" },
+      { name: "google-site-verification", content: "h2pDSTPnVcHGNa5g4OAXjNgII2bYuEdODQb-07icISM" },
     ],
     links: [
       {
