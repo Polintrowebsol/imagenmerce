@@ -46,7 +46,7 @@ export const pricingPlans = [
     watermark: "No watermark",
     revisions: "Product images will be revised until they match the approved reference image.",
     delivery: "Ecommerce-ready JPG / PNG / WebP, as agreed",
-    discounts: "500+ images: 10% off🔸",
+    discounts: "500+ images: 5% off🔸",
     turnaround: "Confirmed in quote",
   },
   {
