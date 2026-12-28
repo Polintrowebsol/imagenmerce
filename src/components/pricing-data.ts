@@ -34,8 +34,8 @@ export const pricingPlans = [
   {
     name: "Custom",
     tagline: "Flexible Ecommerce Imaging at Scale",
-    price: "$1.20 / image",
-    products: "Minimum 300 Images",
+    price: "$1 / image 🚀",
+    products: "Minimum 300 Images / Fast Delievey",
     purpose:
       "For large catalogs, bulk image production, and ongoing ecommerce content requirements.",
     images: "As required — pay per image",
