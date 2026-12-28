@@ -23,7 +23,7 @@ export const pricingPlans = [
     purpose: "Professional product visuals for Amazon, Shopify and ecommerce stores.",
     images: "  60+ tailored product images. Order any quantity according to your requirements.",
     imageTypes:
-      "Hero, angle, detail — selected according to the product.",
+      "Hero, angle, detail, retouching — selected according to the product.",
     accuracy:
       "Reference-based production with detailed product consistency and visual accuracy checks.",
     watermark: "No watermark",
@@ -34,13 +34,13 @@ export const pricingPlans = [
   {
     name: "Custom",
     tagline: "Flexible Ecommerce Imaging at Scale",
-    price: "$1-3 / image ",
+    price: "$2-3 / image ",
     products: "Minimum 100 Images / Fast Delievey",
     purpose:
       "For large catalogs, bulk image production, and ongoing ecommerce content requirements.",
     images: "As required — pay per image",
     imageTypes:
-      "$1_retouching, Hero, angle, detail, $2_lifestyle, f$2.5_eature/benefit, $3_dimensions, or other product-focused visuals as required.",
+      "Hero, angle, detail, $2_lifestyle, f$2_feature/benefit, $3_dimensions, or other product-focused visuals as required.",
     accuracy:
       "Reference-based production with enhanced product accuracy, visual consistency check.",
     watermark: "No watermark",
