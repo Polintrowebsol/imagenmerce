@@ -18,10 +18,10 @@ export const pricingPlans = [
   {
     name: "Standard",
     tagline: "6 Images · Full Ecommerce Set",
-    price: "$6 / SKU",
+    price: "$5 / SKU",
     products: "Minimum 10 SKUs",
     purpose: "Complete Amazon / Shopify / Ecommerce listing",
-    images: "7 tailored images per SKU (Save $1). Additional images: $1 each.",
+    images: "  6 tailored images per SKU (Save $1). Additional images: $1 each.",
     imageTypes:
       "Hero, angle, detail, lifestyle, feature/benefit, and dimensions — selected according to the product.",
     accuracy:
@@ -42,7 +42,7 @@ export const pricingPlans = [
     imageTypes:
       "Hero, angle, detail, lifestyle, feature/benefit, dimensions, or other product-focused visuals as required.",
     accuracy:
-      "Reference-based production with enhanced product accuracy, visual consistency.",
+      "Reference-based production with enhanced product accuracy, visual consistency check.",
     watermark: "No watermark",
     revisions: "Product images will be revised until they match the approved reference image.",
     delivery: "Ecommerce-ready JPG / PNG / WebP, as agreed",
