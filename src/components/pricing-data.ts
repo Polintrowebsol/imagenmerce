@@ -40,7 +40,7 @@ export const pricingPlans = [
       "For large catalogs, bulk image production, and ongoing ecommerce content requirements.",
     images: "As required — pay per image",
     imageTypes:
-      "Hero, angle, detail, $2_lifestyle, f$2_feature/benefit, $3_dimensions, or other product-focused visuals as required.",
+      "Hero, angle, detail, $2_lifestyle, $2_feature/benefit, $3_dimensions, or other product-focused visuals as required.",
     accuracy:
       "Reference-based production with enhanced product accuracy, visual consistency check.",
     watermark: "No watermark",
