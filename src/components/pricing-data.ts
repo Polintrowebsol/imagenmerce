@@ -18,7 +18,7 @@ export const pricingPlans = [
   {
     name: "Standard",
     tagline: "Ecommerce Product Image Set",
-    price: "$1.50 / Image",
+    price: "$1.20 / Image",
     products: "Minimum 60 Images",
     purpose: "Professional product visuals for Amazon, Shopify and ecommerce stores.",
     images: "  60+ tailored product images. Order any quantity according to your requirements.",
