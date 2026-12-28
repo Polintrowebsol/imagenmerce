@@ -18,10 +18,10 @@ export const pricingPlans = [
   {
     name: "Standard",
     tagline: "6 Images · Full Ecommerce Set",
-    price: "$5 / SKU",
-    products: "Minimum 10 SKUs",
-    purpose: "Complete Amazon / Shopify / Ecommerce listing",
-    images: "  6 tailored images per SKU (Save $1). Additional images: $1 each.",
+    price: "$6 / SKU",
+    products: "Minimum 60 Images",
+    purpose: "Professional product visuals for Amazon, Shopify and ecommerce stores.",
+    images: "  60+ tailored product images. Order any quantity according to your requirements.",
     imageTypes:
       "Hero, angle, detail, lifestyle, feature/benefit, and dimensions — selected according to the product.",
     accuracy:
@@ -35,9 +35,9 @@ export const pricingPlans = [
     name: "Custom",
     tagline: "Flexible Ecommerce Imaging at Scale",
     price: "$1 / image",
-    products: "Minimum 50 Images",
+    products: "Minimum 300 Images",
     purpose:
-      "For large catalogs, bulk image production, and ongoing ecommerce content needs",
+      "For large catalogs, bulk image production, and ongoing ecommerce content requirements.",
     images: "As required — pay per image",
     imageTypes:
       "Hero, angle, detail, lifestyle, feature/benefit, dimensions, or other product-focused visuals as required.",
@@ -46,7 +46,7 @@ export const pricingPlans = [
     watermark: "No watermark",
     revisions: "Product images will be revised until they match the approved reference image.",
     delivery: "Ecommerce-ready JPG / PNG / WebP, as agreed",
-    discounts: "1,000+ images: 2% off🔸",
+    discounts: "500+ images: 5% off🔸",
     turnaround: "Confirmed in quote",
   },
   {
