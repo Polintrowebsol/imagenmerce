@@ -53,7 +53,7 @@ export const pricingPlans = [
     name: "Fashion & Beauty",
     tagline: "AI models, & AI UGC lifestyle images🔹",
     price: "$2 / Image",
-    products: "Minimum 5 Images",
+    products: "Minimum 20 Images",
     purpose:
       "Create AI model and lifestyle images for fashion brands, online stores, and new collections.",
     images: "As required — pay per image",
