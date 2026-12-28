@@ -18,12 +18,12 @@ export const pricingPlans = [
   {
     name: "Standard",
     tagline: "Ecommerce Product Image Set",
-    price: "$1 / Image",
+    price: "$1.50 / Image",
     products: "Minimum 60 Images",
     purpose: "Professional product visuals for Amazon, Shopify and ecommerce stores.",
     images: "  60+ tailored product images. Order any quantity according to your requirements.",
     imageTypes:
-      "Hero, angle, detail, lifestyle, feature/benefit, and dimensions — selected according to the product.",
+      "Hero, angle, detail — selected according to the product.",
     accuracy:
       "Reference-based production with detailed product consistency and visual accuracy checks.",
     watermark: "No watermark",
@@ -34,8 +34,8 @@ export const pricingPlans = [
   {
     name: "Custom",
     tagline: "Flexible Ecommerce Imaging at Scale",
-    price: "$1 / image 🚀",
-    products: "Minimum 300 Images / Fast Delievey",
+    price: "$3-4 / image ",
+    products: "Minimum 100 Images / Fast Delievey",
     purpose:
       "For large catalogs, bulk image production, and ongoing ecommerce content requirements.",
     images: "As required — pay per image",
@@ -46,13 +46,13 @@ export const pricingPlans = [
     watermark: "No watermark",
     revisions: "Product images will be revised until they match the approved reference image.",
     delivery: "Ecommerce-ready JPG / PNG / WebP, as agreed",
-    discounts: "500+ images: 5% off🔸",
+    discounts: "300+ images: 5% off🔸",
     turnaround: "Confirmed in quote",
   },
   {
     name: "Fashion & Beauty",
     tagline: "AI models, & AI UGC lifestyle images🔹",
-    price: "$2 / Image",
+    price: "$ / Image",
     products: "Minimum 30 Images",
     purpose:
       "Create AI model and lifestyle images for fashion brands, online stores, and new collections.",
