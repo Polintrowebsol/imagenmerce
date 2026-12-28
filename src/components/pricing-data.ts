@@ -34,13 +34,13 @@ export const pricingPlans = [
   {
     name: "Custom",
     tagline: "Flexible Ecommerce Imaging at Scale",
-    price: "$1-4 / image ",
+    price: "$1-3 / image ",
     products: "Minimum 100 Images / Fast Delievey",
     purpose:
       "For large catalogs, bulk image production, and ongoing ecommerce content requirements.",
     images: "As required — pay per image",
     imageTypes:
-      "retouching, Hero, angle, detail, lifestyle, feature/benefit, dimensions, or other product-focused visuals as required.",
+      "$1_retouching, Hero, angle, detail, $2_lifestyle, f$2.5_eature/benefit, $3_dimensions, or other product-focused visuals as required.",
     accuracy:
       "Reference-based production with enhanced product accuracy, visual consistency check.",
     watermark: "No watermark",
