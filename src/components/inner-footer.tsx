@@ -79,7 +79,7 @@ export function InnerFooter() {
           <address className="max-w-xs not-italic leading-6 sm:text-right">
             48, Pocket 4, Sector 21, Rohini
             <br />
-            New Delhi 110083, India
+            New Delhi 110086, India
           </address>
 
           <Button
