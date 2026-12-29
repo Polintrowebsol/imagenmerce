@@ -19,6 +19,20 @@ export function Pricing() {
   const [selectedCustomImageTypes, setSelectedCustomImageTypes] =
     useState<string[]>([]);
 
+  const [imagesPerSku, setImagesPerSku] = useState("");
+  const [totalSkus, setTotalSkus] = useState("");
+
+  const totalImages =
+    imagesPerSku !== "" && totalSkus !== ""
+      ? Number(imagesPerSku) * Number(totalSkus)
+      : 0;
+
+  const customOrderDetails = {
+    imagesPerSku,
+    totalSkus,
+    totalImages,
+  };
+
   return (
     <section id="pricing" className="section-pad bg-secondary">
       <div className="page-shell">
@@ -63,56 +77,140 @@ export function Pricing() {
                 </p>
 
                 {plan.name === "Custom" ? (
-                  <div className="space-y-2">
-                    <p>
-                      <strong>Image Types:</strong>
-                    </p>
+                  <div className="space-y-3">
+                    <div>
+                      <p>
+                        <strong>Image Types:</strong>
+                      </p>
 
-                    <p className="text-xs text-muted-foreground">
-                      Select multiple image types for each SKU.
-                    </p>
+                      <p className="text-xs text-muted-foreground">
+                        Select multiple image types for each SKU.
+                      </p>
 
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
-                      {customImageTypeOptions.map((option, index) => (
-                        <label
-                          key={option.value}
-                          htmlFor={`custom-image-${index}`}
-                          className="inline-flex cursor-pointer items-center gap-1.5"
-                        >
-                          <input
-                            id={`custom-image-${index}`}
-                            type="checkbox"
-                            checked={selectedCustomImageTypes.includes(
-                              option.value
+                      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
+                        {customImageTypeOptions.map((option, index) => (
+                          <label
+                            key={option.value}
+                            htmlFor={`custom-image-${index}`}
+                            className="inline-flex cursor-pointer items-center gap-1.5"
+                          >
+                            <input
+                              id={`custom-image-${index}`}
+                              type="checkbox"
+                              checked={selectedCustomImageTypes.includes(
+                                option.value
+                              )}
+                              onChange={(event) => {
+                                setSelectedCustomImageTypes((current) =>
+                                  event.target.checked
+                                    ? [...current, option.value]
+                                    : current.filter(
+                                        (item) => item !== option.value
+                                      )
+                                );
+                              }}
+                              className="h-3.5 w-3.5 shrink-0 cursor-pointer accent-current"
+                            />
+
+                            <span>{option.value}</span>
+
+                            <span className="text-xs text-muted-foreground">
+                              ({option.price})
+                            </span>
+
+                            {index !== customImageTypeOptions.length - 1 && (
+                              <span className="text-muted-foreground">,</span>
                             )}
-                            onChange={(event) => {
-                              setSelectedCustomImageTypes((current) =>
-                                event.target.checked
-                                  ? [...current, option.value]
-                                  : current.filter(
-                                      (item) => item !== option.value
-                                    )
-                              );
-                            }}
-                            className="h-3.5 w-3.5 shrink-0 cursor-pointer accent-current"
-                          />
+                          </label>
+                        ))}
+                      </div>
 
-                          <span>{option.value}</span>
-
-                          <span className="text-xs text-muted-foreground">
-                            ({option.price})
-                          </span>
-
-                          {index !== customImageTypeOptions.length - 1 && (
-                            <span className="text-muted-foreground">,</span>
-                          )}
-                        </label>
-                      ))}
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {selectedCustomImageTypes.length} image types selected
+                      </p>
                     </div>
 
-                    <p className="text-xs text-muted-foreground">
-                      {selectedCustomImageTypes.length} image types selected
-                    </p>
+                    {/* SKU Quantity Calculator */}
+                    <div className="space-y-3 border-t pt-3">
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="min-w-0">
+                          <label
+                            htmlFor="images-per-sku"
+                            className="mb-1 block text-xs font-medium"
+                          >
+                            Images per SKU
+                          </label>
+
+                          <input
+                            id="images-per-sku"
+                            type="number"
+                            min="1"
+                            step="1"
+                            inputMode="numeric"
+                            placeholder="e.g. 6"
+                            value={imagesPerSku}
+                            onChange={(event) =>
+                              setImagesPerSku(event.target.value)
+                            }
+                            className="h-10 w-full min-w-0 rounded-md border border-border bg-background px-3 text-sm outline-none focus:border-foreground"
+                          />
+                        </div>
+
+                        <div className="min-w-0">
+                          <label
+                            htmlFor="total-skus"
+                            className="mb-1 block text-xs font-medium"
+                          >
+                            Total SKUs
+                          </label>
+
+                          <input
+                            id="total-skus"
+                            type="number"
+                            min="1"
+                            step="1"
+                            inputMode="numeric"
+                            placeholder="e.g. 20"
+                            value={totalSkus}
+                            onChange={(event) =>
+                              setTotalSkus(event.target.value)
+                            }
+                            className="h-10 w-full min-w-0 rounded-md border border-border bg-background px-3 text-sm outline-none focus:border-foreground"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="border-t pt-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-medium">
+                            Total Images
+                          </span>
+
+                          <span className="text-xl font-semibold tabular-nums">
+                            {totalImages.toLocaleString("en-US")}
+                          </span>
+                        </div>
+
+                        {imagesPerSku !== "" &&
+                        totalSkus !== "" &&
+                        Number(imagesPerSku) > 0 &&
+                        Number(totalSkus) > 0 ? (
+                          totalImages >= 100 ? (
+                            <p className="mt-1 text-xs font-medium text-green-600">
+                              Eligible — Minimum 100 images met
+                            </p>
+                          ) : (
+                            <p className="mt-1 text-xs font-medium text-red-600">
+                              Minimum 100 images required
+                            </p>
+                          )
+                        ) : (
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            Enter both quantities to calculate total images.
+                          </p>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 ) : (
                   <p>
@@ -151,7 +249,8 @@ export function Pricing() {
                 <a
                   href={planEmailUrl(
                     plan,
-                    plan.name === "Custom" ? selectedCustomImageTypes : []
+                    plan.name === "Custom" ? selectedCustomImageTypes : [],
+                    plan.name === "Custom" ? customOrderDetails : undefined
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -164,7 +263,8 @@ export function Pricing() {
                 <a
                   href={planWhatsAppUrl(
                     plan,
-                    plan.name === "Custom" ? selectedCustomImageTypes : []
+                    plan.name === "Custom" ? selectedCustomImageTypes : [],
+                    plan.name === "Custom" ? customOrderDetails : undefined
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
