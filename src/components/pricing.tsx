@@ -16,21 +16,36 @@ const customImageTypeOptions = [
 ] as const;
 
 export function Pricing() {
-  const [selectedCustomImageTypes, setSelectedCustomImageTypes] =
-    useState<string[]>([]);
+  const [customImageCounts, setCustomImageCounts] = useState<
+    Record<string, number>
+  >({});
 
-  const [imagesPerSku, setImagesPerSku] = useState("");
   const [totalSkus, setTotalSkus] = useState("");
 
-  const totalImages =
-    imagesPerSku !== "" && totalSkus !== ""
-      ? Number(imagesPerSku) * Number(totalSkus)
+  const selectedImageCounts = customImageTypeOptions
+    .filter((option) => customImageCounts[option.value] !== undefined)
+    .map((option) => ({
+      value: option.value,
+      count: customImageCounts[option.value],
+    }));
+
+  const imagesPerSku = selectedImageCounts.reduce(
+    (total, item) => total + item.count,
+    0
+  );
+
+  const validTotalSkus =
+    Number.isInteger(Number(totalSkus)) && Number(totalSkus) > 0
+      ? Number(totalSkus)
       : 0;
+
+  const totalImages = imagesPerSku * validTotalSkus;
 
   const customOrderDetails = {
     imagesPerSku,
     totalSkus,
     totalImages,
+    selectedImageCounts,
   };
 
   return (
@@ -84,88 +99,99 @@ export function Pricing() {
                       </p>
 
                       <p className="text-xs text-muted-foreground">
-                        Select multiple image types for each SKU.
+                        Select image types and quantity required for each SKU.
                       </p>
 
-                      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
-                        {customImageTypeOptions.map((option, index) => (
-                          <label
-                            key={option.value}
-                            htmlFor={`custom-image-${index}`}
-                            className="inline-flex cursor-pointer items-center gap-1.5"
-                          >
-                            <input
-                              id={`custom-image-${index}`}
-                              type="checkbox"
-                              checked={selectedCustomImageTypes.includes(
-                                option.value
-                              )}
-                              onChange={(event) => {
-                                setSelectedCustomImageTypes((current) =>
-                                  event.target.checked
-                                    ? [...current, option.value]
-                                    : current.filter(
-                                        (item) => item !== option.value
+                      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2">
+                        {customImageTypeOptions.map((option) => {
+                          const isSelected =
+                            customImageCounts[option.value] !== undefined;
+
+                          return (
+                            <div
+                              key={option.value}
+                              className="inline-flex items-center gap-1 whitespace-nowrap text-xs"
+                            >
+                              <input
+                                type="checkbox"
+                                checked={isSelected}
+                                onChange={(event) => {
+                                  setCustomImageCounts((current) => {
+                                    const updated = { ...current };
+
+                                    if (event.target.checked) {
+                                      updated[option.value] = 1;
+                                    } else {
+                                      delete updated[option.value];
+                                    }
+
+                                    return updated;
+                                  });
+                                }}
+                                className="h-3.5 w-3.5 shrink-0 cursor-pointer accent-current"
+                              />
+
+                              <span>{option.value}</span>
+
+                              <span className="text-muted-foreground">
+                                ({option.price})
+                              </span>
+
+                              {isSelected && (
+                                <input
+                                  type="number"
+                                  min="1"
+                                  step="1"
+                                  value={customImageCounts[option.value]}
+                                  aria-label={`Quantity for ${option.value}`}
+                                  onChange={(event) => {
+                                    const value = Math.max(
+                                      1,
+                                      Math.floor(
+                                        Number(event.target.value) || 1
                                       )
-                                );
-                              }}
-                              className="h-3.5 w-3.5 shrink-0 cursor-pointer accent-current"
-                            />
+                                    );
 
-                            <span>{option.value}</span>
-
-                            <span className="text-xs text-muted-foreground">
-                              ({option.price})
-                            </span>
-
-                            {index !== customImageTypeOptions.length - 1 && (
-                              <span className="text-muted-foreground">,</span>
-                            )}
-                          </label>
-                        ))}
+                                    setCustomImageCounts((current) => ({
+                                      ...current,
+                                      [option.value]: value,
+                                    }));
+                                  }}
+                                  className="h-6 w-9 rounded border border-border bg-background px-1 text-center text-xs outline-none focus:border-foreground"
+                                />
+                              )}
+                            </div>
+                          );
+                        })}
                       </div>
 
                       <p className="mt-1 text-xs text-muted-foreground">
-                        {selectedCustomImageTypes.length} image types selected
+                        {selectedImageCounts.length} image types selected
                       </p>
                     </div>
 
-                    {/* SKU Quantity Calculator */}
                     <div className="space-y-3 border-t pt-3">
                       <div className="grid grid-cols-2 gap-3">
                         <div className="min-w-0">
-                          <label
-                            htmlFor="images-per-sku"
-                            className="mb-1 block text-xs font-medium"
-                          >
+                          <label className="mb-1 block text-xs font-medium">
                             Images per SKU
                           </label>
 
-                          <input
-                            id="images-per-sku"
-                            type="number"
-                            min="1"
-                            step="1"
-                            inputMode="numeric"
-                            placeholder="e.g. 6"
-                            value={imagesPerSku}
-                            onChange={(event) =>
-                              setImagesPerSku(event.target.value)
-                            }
-                            className="h-10 w-full min-w-0 rounded-md border border-border bg-background px-3 text-sm outline-none focus:border-foreground"
-                          />
+                          <div className="flex h-10 items-center rounded-md border border-border bg-muted/40 px-3 text-sm font-semibold tabular-nums">
+                            {imagesPerSku}
+                          </div>
                         </div>
 
                         <div className="min-w-0">
                           <label
-                            htmlFor="total-skus"
+                            htmlFor="custom-total-skus"
                             className="mb-1 block text-xs font-medium"
                           >
                             Total SKUs
                           </label>
 
                           <input
-                            id="total-skus"
+                            id="custom-total-skus"
                             type="number"
                             min="1"
                             step="1"
@@ -191,10 +217,7 @@ export function Pricing() {
                           </span>
                         </div>
 
-                        {imagesPerSku !== "" &&
-                        totalSkus !== "" &&
-                        Number(imagesPerSku) > 0 &&
-                        Number(totalSkus) > 0 ? (
+                        {imagesPerSku > 0 && validTotalSkus > 0 ? (
                           totalImages >= 100 ? (
                             <p className="mt-1 text-xs font-medium text-green-600">
                               Eligible — Minimum 100 images met
@@ -206,7 +229,7 @@ export function Pricing() {
                           )
                         ) : (
                           <p className="mt-1 text-xs text-muted-foreground">
-                            Enter both quantities to calculate total images.
+                            Select image types and enter total SKUs.
                           </p>
                         )}
                       </div>
@@ -249,7 +272,7 @@ export function Pricing() {
                 <a
                   href={planEmailUrl(
                     plan,
-                    plan.name === "Custom" ? selectedCustomImageTypes : [],
+                    plan.name === "Custom" ? selectedImageCounts : [],
                     plan.name === "Custom" ? customOrderDetails : undefined
                   )}
                   target="_blank"
@@ -263,7 +286,7 @@ export function Pricing() {
                 <a
                   href={planWhatsAppUrl(
                     plan,
-                    plan.name === "Custom" ? selectedCustomImageTypes : [],
+                    plan.name === "Custom" ? selectedImageCounts : [],
                     plan.name === "Custom" ? customOrderDetails : undefined
                   )}
                   target="_blank"
