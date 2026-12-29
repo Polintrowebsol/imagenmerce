@@ -21,14 +21,17 @@ export const pricingPlans = [
     tagline: "Ecommerce Product Image Set",
     price: "$1.50 / Image",
     products: "Minimum 60 Images",
-    purpose: "Professional product visuals for Amazon, Shopify and ecommerce stores.",
-    images: "60+ tailored product images. Order any quantity according to your requirements.",
+    purpose:
+      "Professional product visuals for Amazon, Shopify and ecommerce stores.",
+    images:
+      "60+ tailored product images. Order any quantity according to your requirements.",
     imageTypes:
       "Hero, angle, detail, retouching — selected according to the product.",
     accuracy:
       "Reference-based production with detailed product consistency and visual accuracy checks.",
     watermark: "No watermark",
-    revisions: "Product images will be revised until they match the approved reference image.",
+    revisions:
+      "Product images will be revised until they match the approved reference image.",
     delivery: "Ecommerce-ready JPG / PNG / WebP, as agreed",
     turnaround: "Confirmed in quote",
   },
@@ -40,12 +43,12 @@ export const pricingPlans = [
     purpose:
       "For large catalogs, bulk image production, and ongoing ecommerce content requirements.",
     images: "As required — pay per image",
-    imageTypes:
-      "Select your required image types for each SKU.",
+    imageTypes: "Select your required image types for each SKU.",
     accuracy:
       "Reference-based production with enhanced product accuracy, visual consistency checks.",
     watermark: "No watermark",
-    revisions: "Product images will be revised until they match the approved reference image.",
+    revisions:
+      "Product images will be revised until they match the approved reference image.",
     delivery: "Ecommerce-ready JPG / PNG / WebP, as agreed",
     discounts: "300+ images: 5% off 🔸",
     turnaround: "Confirmed in quote",
@@ -63,7 +66,8 @@ export const pricingPlans = [
     accuracy:
       "Reference-based production with checks for color, design, patterns, and garment details.",
     watermark: "No watermark",
-    revisions: "Product images will be revised until they match the approved reference image.",
+    revisions:
+      "Product images will be revised until they match the approved reference image.",
     delivery: "Ecommerce-ready JPG / PNG / WebP, as agreed",
     turnaround: "Confirmed in quote based on catalog size",
   },
@@ -71,13 +75,28 @@ export const pricingPlans = [
 
 export type PricingPlan = (typeof pricingPlans)[number];
 
+type SelectedImageCount = {
+  value: string;
+  count: number;
+};
+
+type CustomOrderDetails = {
+  imagesPerSku: number;
+  totalSkus: string;
+  totalImages: number;
+  selectedImageCounts: SelectedImageCount[];
+};
+
 export function planMessage(
   plan: PricingPlan,
-  selectedImageTypes: readonly string[] = []
+  selectedImageCounts: readonly SelectedImageCount[] = [],
+  customOrderDetails?: CustomOrderDetails
 ) {
   const customImageTypes =
-    selectedImageTypes.length > 0
-      ? selectedImageTypes.join(", ")
+    selectedImageCounts.length > 0
+      ? selectedImageCounts
+          .map((item) => `${item.value}: ${item.count}`)
+          .join("\n")
       : "Not selected yet — please discuss with our team.";
 
   return [
@@ -91,7 +110,22 @@ export function planMessage(
     `Products: ${plan.products}`,
     `Purpose: ${plan.purpose}`,
     `Images: ${plan.images}`,
-    `Image Types: ${
+    ...(plan.name === "Custom" && customOrderDetails
+      ? [
+          "",
+          "CUSTOM ORDER QUANTITY:",
+          `Images per SKU: ${customOrderDetails.imagesPerSku}`,
+          `Total SKUs: ${customOrderDetails.totalSkus || "Not entered"}`,
+          `Total Images: ${customOrderDetails.totalImages}`,
+          `Minimum 100 Images: ${
+            customOrderDetails.totalImages >= 100
+              ? "Eligible"
+              : "Minimum 100 required"
+          }`,
+        ]
+      : []),
+    "",
+    `Image Types:\n${
       plan.name === "Custom" ? customImageTypes : plan.imageTypes
     }`,
     `Product Accuracy: ${plan.accuracy}`,
@@ -99,7 +133,7 @@ export function planMessage(
     `Revisions: ${plan.revisions}`,
     `Delivery: ${plan.delivery}`,
     `Turnaround: ${plan.turnaround}`,
-    ...(plan.name === "Custom" && "discounts" in plan
+    ...(plan.name === "Custom"
       ? [`Discounts: ${plan.discounts}`]
       : []),
     "",
@@ -113,20 +147,28 @@ export function planMessage(
 
 export function planEmailUrl(
   plan: PricingPlan,
-  selectedImageTypes: readonly string[] = []
+  selectedImageCounts: readonly SelectedImageCount[] = [],
+  customOrderDetails?: CustomOrderDetails
 ) {
   return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
     "imagenmerce@gmail.com"
   )}&su=${encodeURIComponent(
     "I am Interested in Your Service"
-  )}&body=${encodeURIComponent(planMessage(plan, selectedImageTypes))}`;
+  )}&body=${encodeURIComponent(
+    planMessage(plan, selectedImageCounts, customOrderDetails)
+  )}`;
 }
 
 export function planWhatsAppUrl(
   plan: PricingPlan,
-  selectedImageTypes: readonly string[] = []
+  selectedImageCounts: readonly SelectedImageCount[] = [],
+  customOrderDetails?: CustomOrderDetails
 ) {
   return `https://wa.me/917011836415?text=${encodeURIComponent(
-    `I am Interested in Your Service\n\n${planMessage(plan, selectedImageTypes)}`
+    `I am Interested in Your Service\n\n${planMessage(
+      plan,
+      selectedImageCounts,
+      customOrderDetails
+    )}`
   )}`;
 }
