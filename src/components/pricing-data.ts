@@ -1,3 +1,4 @@
+
 export const pricingPlans = [
   {
     name: "Starter",
@@ -21,7 +22,7 @@ export const pricingPlans = [
     price: "$1.50 / Image",
     products: "Minimum 60 Images",
     purpose: "Professional product visuals for Amazon, Shopify and ecommerce stores.",
-    images: "  60+ tailored product images. Order any quantity according to your requirements.",
+    images: "60+ tailored product images. Order any quantity according to your requirements.",
     imageTypes:
       "Hero, angle, detail, retouching — selected according to the product.",
     accuracy:
@@ -34,24 +35,24 @@ export const pricingPlans = [
   {
     name: "Custom",
     tagline: "Flexible Ecommerce Imaging at Scale",
-    price: "$2-3 / image ",
-    products: "Minimum 100 Images / Fast Delievey",
+    price: "$2-3 / image",
+    products: "Minimum 100 Images / Fast Delivery",
     purpose:
       "For large catalogs, bulk image production, and ongoing ecommerce content requirements.",
     images: "As required — pay per image",
     imageTypes:
-      "Hero, angle, detail, $2_lifestyle, $2_feature/benefit, $3_dimensions, or other product-focused visuals as required.",
+      "Select your required image types for each SKU.",
     accuracy:
-      "Reference-based production with enhanced product accuracy, visual consistency check.",
+      "Reference-based production with enhanced product accuracy, visual consistency checks.",
     watermark: "No watermark",
     revisions: "Product images will be revised until they match the approved reference image.",
     delivery: "Ecommerce-ready JPG / PNG / WebP, as agreed",
-    discounts: "300+ images: 5% off🔸",
+    discounts: "300+ images: 5% off 🔸",
     turnaround: "Confirmed in quote",
   },
   {
     name: "Fashion & Beauty",
-    tagline: "AI models, & AI UGC lifestyle images🔹",
+    tagline: "AI models, & AI UGC lifestyle images 🔹",
     price: "$4-5 / Image",
     products: "Minimum 30 Images",
     purpose:
@@ -70,7 +71,15 @@ export const pricingPlans = [
 
 export type PricingPlan = (typeof pricingPlans)[number];
 
-export function planMessage(plan: PricingPlan) {
+export function planMessage(
+  plan: PricingPlan,
+  selectedImageTypes: readonly string[] = []
+) {
+  const customImageTypes =
+    selectedImageTypes.length > 0
+      ? selectedImageTypes.join(", ")
+      : "Not selected yet — please discuss with our team.";
+
   return [
     "Hello Imagenmerce Team,",
     plan.name === "Starter"
@@ -82,7 +91,9 @@ export function planMessage(plan: PricingPlan) {
     `Products: ${plan.products}`,
     `Purpose: ${plan.purpose}`,
     `Images: ${plan.images}`,
-    `Image Types: ${plan.imageTypes}`,
+    `Image Types: ${
+      plan.name === "Custom" ? customImageTypes : plan.imageTypes
+    }`,
     `Product Accuracy: ${plan.accuracy}`,
     `Watermark: ${plan.watermark}`,
     `Revisions: ${plan.revisions}`,
@@ -100,16 +111,22 @@ export function planMessage(plan: PricingPlan) {
   ].join("\n");
 }
 
-export function planEmailUrl(plan: PricingPlan) {
+export function planEmailUrl(
+  plan: PricingPlan,
+  selectedImageTypes: readonly string[] = []
+) {
   return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
     "imagenmerce@gmail.com"
   )}&su=${encodeURIComponent(
     "I am Interested in Your Service"
-  )}&body=${encodeURIComponent(planMessage(plan))}`;
+  )}&body=${encodeURIComponent(planMessage(plan, selectedImageTypes))}`;
 }
 
-export function planWhatsAppUrl(plan: PricingPlan) {
+export function planWhatsAppUrl(
+  plan: PricingPlan,
+  selectedImageTypes: readonly string[] = []
+) {
   return `https://wa.me/917011836415?text=${encodeURIComponent(
-    `I am Interested in Your Service\n\n${planMessage(plan)}`
+    `I am Interested in Your Service\n\n${planMessage(plan, selectedImageTypes)}`
   )}`;
 }
